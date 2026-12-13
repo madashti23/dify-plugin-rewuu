@@ -11,3 +11,4 @@ tests/
 .git/
 .github/
 pyproject.toml
+.gitignore
