@@ -1,0 +1,51 @@
+identity:
+  name: list_forms
+  author: madashti23
+  label:
+    en_US: List forms
+description:
+  human:
+    en_US: List the business's Rewuu Feedback Forms forms, newest first.
+  llm: Lists the business's Rewuu feedback forms, newest first, one page at a time, with each form's id, name, link and status.
+parameters:
+  - name: limit
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: Limit
+    human_description:
+      en_US: How many forms to return, from 1 to 100. Defaults to 25.
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: Cursor
+    human_description:
+      en_US: The next_cursor from the page before, to read the next page.
+output_schema:
+  type: object
+  properties:
+    forms:
+      type: array
+      description: The forms on this page.
+      items:
+        type: object
+        properties:
+          id:
+            type: string
+          name:
+            type: string
+          link:
+            type: string
+          status:
+            type: string
+          created_at:
+            type: string
+    next_cursor:
+      type: string
+      description: Pass this as cursor to read the next page. Empty on the last page.
+extra:
+  python:
+    source: tools/list_forms.py

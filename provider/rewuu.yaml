@@ -1,0 +1,31 @@
+identity:
+  author: madashti23
+  name: rewuu
+  label:
+    en_US: Rewuu Feedback Forms
+  description:
+    en_US: Create feedback forms and read customer conversations from Rewuu Feedback Forms.
+  icon: icon.png
+  tags:
+    - productivity
+    - business
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: Rewuu API key
+    placeholder:
+      en_US: rwu_...
+    help:
+      en_US: Create a key in Rewuu under Settings › Integrations › API keys. Full access is needed to create forms; a read-only key can list and read forms and conversations.
+    url: https://rewuu.com/docs/api
+tools:
+  - tools/create_feedback_form.yaml
+  - tools/list_forms.yaml
+  - tools/get_form.yaml
+  - tools/list_conversations.yaml
+  - tools/get_conversation.yaml
+extra:
+  python:
+    source: provider/rewuu.py

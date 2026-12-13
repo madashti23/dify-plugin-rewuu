@@ -1,0 +1,46 @@
+identity:
+  name: get_form
+  author: madashti23
+  label:
+    en_US: Get form
+description:
+  human:
+    en_US: Read one Rewuu Feedback Forms form with its link, status and settings.
+  llm: Reads one Rewuu feedback form by id and returns its link, status and saved settings.
+parameters:
+  - name: form_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Form id
+    human_description:
+      en_US: The form's id, as returned by List forms or Create feedback form.
+    llm_description: The id of the form to read.
+output_schema:
+  type: object
+  properties:
+    id:
+      type: string
+      description: The form's id.
+    name:
+      type: string
+      description: The form's name.
+    purpose:
+      type: string
+      description: What the form asks customers about.
+    link:
+      type: string
+      description: The link customers open to give feedback. Empty until the form is published.
+    status:
+      type: string
+      description: One of active, paused, scheduled, expired or archived.
+    response_limit:
+      type: number
+      description: The form's response limit, or 0 when there is none.
+    created_at:
+      type: string
+      description: When the form was created, in ISO 8601 format.
+extra:
+  python:
+    source: tools/get_form.py

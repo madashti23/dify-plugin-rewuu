@@ -1,0 +1,73 @@
+identity:
+  name: create_feedback_form
+  author: madashti23
+  label:
+    en_US: Create feedback form
+description:
+  human:
+    en_US: Create and publish a Rewuu Feedback Forms form, then return its shareable link.
+  llm: Creates and publishes a Rewuu feedback form from a name and a purpose, and returns the form's id, status and link that customers can open.
+parameters:
+  - name: name
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Name
+    human_description:
+      en_US: What the form is called. 1 to 60 characters.
+    llm_description: The form's name, from 1 to 60 characters.
+  - name: purpose
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Purpose
+    human_description:
+      en_US: What you want to learn from customers. 1 to 200 characters.
+    llm_description: What the business wants to learn from customers, from 1 to 200 characters. The form opens with a question about this purpose.
+  - name: opening_question_language
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: Opening question language
+    human_description:
+      en_US: Optional language id for the first question, from the choices in Rewuu.
+  - name: tone
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: Tone
+    human_description:
+      en_US: Optional tone id for the questions, from the choices in Rewuu.
+  - name: response_limit
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: Response limit
+    human_description:
+      en_US: Optional positive whole number of responses. Leave empty for no form limit.
+output_schema:
+  type: object
+  properties:
+    id:
+      type: string
+      description: The form's id.
+    name:
+      type: string
+      description: The form's name.
+    link:
+      type: string
+      description: The link customers open to give feedback.
+    status:
+      type: string
+      description: The form's status, such as active or scheduled.
+    created_at:
+      type: string
+      description: When the form was created, in ISO 8601 format.
+extra:
+  python:
+    source: tools/create_feedback_form.py

@@ -1,0 +1,69 @@
+identity:
+  name: list_conversations
+  author: madashti23
+  label:
+    en_US: List conversations
+description:
+  human:
+    en_US: List customer conversations from Rewuu Feedback Forms, newest first.
+  llm: Lists customer conversations from Rewuu Feedback Forms, newest first, one page at a time. Each item has the conversation's id, form, status and when the customer submitted it.
+parameters:
+  - name: form_id
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Form id
+    human_description:
+      en_US: Only conversations from this form.
+    llm_description: Optional form id. When set, only that form's conversations are returned.
+  - name: since
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Since
+    human_description:
+      en_US: Only conversations that reached the business at or after this date and time, in ISO 8601 format.
+    llm_description: Optional ISO 8601 date and time. Only conversations that reached the business at or after it are returned.
+  - name: limit
+    type: number
+    required: false
+    form: form
+    label:
+      en_US: Limit
+    human_description:
+      en_US: How many conversations to return, from 1 to 50. Defaults to 20.
+  - name: cursor
+    type: string
+    required: false
+    form: form
+    label:
+      en_US: Cursor
+    human_description:
+      en_US: The next_cursor from the page before, to read the next page.
+output_schema:
+  type: object
+  properties:
+    conversations:
+      type: array
+      description: The conversations on this page.
+      items:
+        type: object
+        properties:
+          id:
+            type: string
+          form_id:
+            type: string
+          form_name:
+            type: string
+          status:
+            type: string
+          submitted_at:
+            type: string
+    next_cursor:
+      type: string
+      description: Pass this as cursor to read the next page. Empty on the last page.
+extra:
+  python:
+    source: tools/list_conversations.py
